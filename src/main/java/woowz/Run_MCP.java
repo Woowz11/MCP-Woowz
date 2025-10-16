@@ -6,11 +6,13 @@ import woowz.lib.Logger;
 import woowz.lib.WL;
 import woowz.lib.object.ui.swing.WindowSwing;
 import woowz.mcp.Info;
+import woowz.mcp.object.IRClassInfo;
 import woowz.mcp.step.Stupid;
 
 import javax.swing.*;
 import java.awt.*;
 import java.io.File;
+import java.util.List;
 
 public class Run_MCP {
     private static final org.slf4j.Logger log = LoggerFactory.getLogger(Run_MCP.class);
@@ -74,7 +76,10 @@ public class Run_MCP {
 
     private static void Start(){
         try{
-            Logger.Info(Stupid.Start(Info.Jar));
+            List<IRClassInfo> IR = Stupid.Start(Info.Jar);
+            File Out = new File("test/java");
+            Out.mkdirs();
+            Stupid.ToJava(IR, Out);
         }catch(Exception e){
             Logger.Fatal("Не получилось начать!", e);
         }
