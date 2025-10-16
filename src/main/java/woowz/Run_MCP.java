@@ -5,13 +5,12 @@ import woowz.lib.Logger;
 import woowz.lib.WL;
 import woowz.lib.object.ui.swing.WindowSwing;
 import woowz.mcp.Info;
-import woowz.mcp.object.JarEntryInfo;
+import woowz.mcp.step.Filtration;
 import woowz.mcp.step.Unpack;
 
 import javax.swing.*;
 import java.awt.*;
 import java.io.File;
-import java.util.List;
 
 public class Run_MCP {
     public static void main(String[] Arg){
@@ -73,7 +72,11 @@ public class Run_MCP {
 
     private static void Start(){
         try{
-            List<JarEntryInfo> Files = Unpack.Start();
+            Filtration.Start(Unpack.Start());
+
+            Logger.Info(Info.Classes);
+            Logger.Info(Info.Manifest);
+            Logger.Info(Info.Resources);
         }catch(Exception e){
             Logger.Fatal("Не получилось начать!", e);
         }
