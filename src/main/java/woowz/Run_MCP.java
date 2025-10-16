@@ -4,6 +4,7 @@ import woowz.exception.MCPException;
 import woowz.lib.Logger;
 import woowz.lib.WL;
 import woowz.lib.object.ui.swing.WindowSwing;
+import woowz.mcp.CFR;
 import woowz.mcp.Info;
 
 import javax.swing.*;
@@ -70,7 +71,9 @@ public class Run_MCP {
 
     private static void Start(){
         try{
+            File Out = new File("test/java");
 
+            CFR.JarToJavaCFR(Info.Jar, Out);
         }catch(Exception e){
             Logger.Fatal("Не получилось начать!", e);
         }
