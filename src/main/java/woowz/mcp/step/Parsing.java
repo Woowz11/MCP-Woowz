@@ -1,9 +1,9 @@
 package woowz.mcp.step;
 
 import org.objectweb.asm.ClassReader;
-import org.objectweb.asm.ClassVisitor;
-import org.objectweb.asm.MethodVisitor;
 import org.objectweb.asm.Opcodes;
+import org.objectweb.asm.tree.ClassNode;
+import org.objectweb.asm.tree.MethodNode;
 import woowz.exception.MCPException;
 import woowz.lib.Logger;
 import woowz.mcp.Info;
@@ -22,33 +22,34 @@ public class Parsing {
 
             for (FileInfo cls : Info.Classes) {
                 ClassReader reader = new ClassReader(cls.Content);
+                ClassNode classNode = new ClassNode(Opcodes.ASM9);
 
-                reader.accept(new ClassVisitor(Opcodes.ASM9) {
-                    ParsedClassInfo I = new ParsedClassInfo();
+                // Вместо обычного ClassVisitor используем ClassNode
+                reader.accept(classNode, 0);
 
-                    @Override public void visit(int version, int access, String name, String signature, String superName, String[] interfaces) {
-                       I.Name   = name.replace("/", ".");
-                       I.Parent = superName.replace("/", ".");
-                    }
+                ParsedClassInfo parsedClass = new ParsedClassInfo();
+                parsedClass.Name = classNode.name.replace("/", ".");
+                parsedClass.Parent = classNode.superName.replace("/", ".");
 
-                    @Override public MethodVisitor visitMethod(int access, String name, String descriptor, String signature, String[] exceptions) {
-                        ParsedMethodInfo MI = new ParsedMethodInfo();
-                        MI.Name = name;
-                        MI.Descriptor = descriptor;
-                        I.Methods.add(MI);
+                // Проходим по методам
+                for (MethodNode methodNode : classNode.methods) {
+                    ParsedMethodInfo parsedMethod = new ParsedMethodInfo();
+                    parsedMethod.Name = methodNode.name;
+                    parsedMethod.Descriptor = methodNode.desc;
 
-                        return new MethodVisitor(Opcodes.ASM9) {
-                            @Override public void visitInsn(int opcode) {
-                                MI.Instructions.add(OpcodesPrinter(opcode));
-                            }
-                        };
-                    }
+                    // Сохраняем сам MethodNode для дальнейшего построения CFG
+                    parsedMethod.AsmNode = methodNode;
 
-                    @Override public void visitEnd(){
-                        Info.ParsedClasses.add(I);
-                    }
+                    // Если нужны opcode-строки сразу, можно собрать их так:
+                    methodNode.instructions.forEach(insn -> {
+                        int opcode = insn.getOpcode();
+                        if (opcode >= 0) parsedMethod.Instructions.add(OpcodesPrinter(opcode));
+                    });
 
-                }, 0);
+                    parsedClass.Methods.add(parsedMethod);
+                }
+
+                Info.ParsedClasses.add(parsedClass);
             }
 
             Logger.Info("Конец парсинга!");

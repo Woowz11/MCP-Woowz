@@ -5,6 +5,10 @@ import woowz.lib.Logger;
 import woowz.lib.WL;
 import woowz.lib.object.ui.swing.WindowSwing;
 import woowz.mcp.Info;
+import woowz.mcp.object.BasicBlock;
+import woowz.mcp.object.ParsedClassInfo;
+import woowz.mcp.object.ParsedMethodInfo;
+import woowz.mcp.step.Construction;
 import woowz.mcp.step.Filtration;
 import woowz.mcp.step.Parsing;
 import woowz.mcp.step.Unpack;
@@ -77,7 +81,15 @@ public class Run_MCP {
 
             Parsing.Start();
 
-            Logger.Info(Info.ParsedClasses);
+            Construction.Start();
+
+            for(ParsedClassInfo I : Info.ParsedClasses) {
+                for (ParsedMethodInfo MI : I.Methods){
+                    for(BasicBlock BB : MI.CFG){
+                        Logger.Info(BB);
+                    }
+                }
+            }
         }catch(Exception e){
             Logger.Fatal("Не получилось начать!", e);
         }
