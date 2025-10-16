@@ -13,8 +13,6 @@ repositories {
 
 dependencies {
     implementation "woowz.lib:WoowzLib:+"
-
-    implementation "org.soot-oss:soot:4.6.0"
 }
 
 application {
