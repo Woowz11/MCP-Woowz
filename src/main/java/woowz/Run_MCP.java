@@ -4,9 +4,14 @@ import woowz.exception.MCPException;
 import woowz.lib.Logger;
 import woowz.lib.WL;
 import woowz.lib.object.ui.swing.WindowSwing;
+import woowz.mcp.Info;
+import woowz.mcp.object.JarEntryInfo;
+import woowz.mcp.step.Unpack;
 
 import javax.swing.*;
 import java.awt.*;
+import java.io.File;
+import java.util.List;
 
 public class Run_MCP {
     public static void main(String[] Arg){
@@ -19,81 +24,58 @@ public class Run_MCP {
 
             Logger.Info(Act);*/
 
-            WindowSwing W = new WindowSwing(false).Title("MCP-Woowz").Content(WindowContent()).Show();
+            W = new WindowSwing(false).Title("MCP-Woowz").Content(WindowContent()).Show();
         }catch(Exception e){
             Logger.Fatal("Произошла ошибка при запуске Run_MCP!", e);
         }
     }
 
+    private static WindowSwing W;
+
     private static JPanel WindowContent(){
         try{
-            JPanel mainPanel = new JPanel();
-            mainPanel.setLayout(new BoxLayout(mainPanel, BoxLayout.Y_AXIS));
-            mainPanel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
+            JPanel panel = new JPanel();
+            panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
 
-            // ==================== Выбор JAR файла ====================
-            JPanel jarPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
-            JLabel jarLabel = new JLabel("Выбранный файл: ");
-            JTextField jarField = new JTextField(25);
-            jarField.setEditable(false);
-            JButton browseButton = new JButton("Обзор…");
+            JTextField filePathField = new JTextField();
+            filePathField.setEditable(false);
+            filePathField.setColumns(30);
+
+            JButton browseButton = new JButton("Выбрать JAR файл");
 
             browseButton.addActionListener(e -> {
-                JFileChooser chooser = new JFileChooser();
-                chooser.setFileSelectionMode(JFileChooser.FILES_ONLY);
-                chooser.setDialogTitle("Выберите .jar файл");
-                int result = chooser.showOpenDialog(mainPanel);
-                if (result == JFileChooser.APPROVE_OPTION) {
-                    jarField.setText(chooser.getSelectedFile().getAbsolutePath());
+                FileDialog fd = new FileDialog(W.__Window(), "Выберите JAR файл", FileDialog.LOAD);
+                fd.setFile("*.jar");
+                fd.setVisible(true);
+
+                String file = fd.getFile();
+                String dir  = fd.getDirectory();
+                if (file != null) {
+                    Info.Jar = new File(dir, file);
+                    filePathField.setText(Info.Jar.getAbsolutePath());
                 }
             });
 
-            jarPanel.add(jarLabel);
-            jarPanel.add(jarField);
-            jarPanel.add(browseButton);
+            panel.add(filePathField);
+            panel.add(browseButton);
 
-            mainPanel.add(jarPanel);
-            mainPanel.add(Box.createVerticalStrut(20)); // Отступ
+            JButton START = new JButton("START");
 
-            // ==================== Кнопки действий ====================
-            JPanel actionPanel = new JPanel(new FlowLayout(FlowLayout.CENTER, 10, 0));
-            JButton decompileButton = new JButton("Decompile");
-            JButton recompileButton = new JButton("Recompile");
-            JButton runButton = new JButton("Run MCP");
+            START.addActionListener(e -> Start());
 
-            // Пример обработчиков кнопок
-            decompileButton.addActionListener(e -> {
-                String jarPath = jarField.getText();
-                if (jarPath.isEmpty()) {
-                    Logger.Warn("Сначала выберите JAR файл!");
-                } else {
-                    Logger.Info("Запуск декомпиляции для: " + jarPath);
-                    // Здесь вызывается твой метод декомпиляции
-                }
-            });
+            panel.add(START);
 
-            recompileButton.addActionListener(e -> {
-                String jarPath = jarField.getText();
-                if (jarPath.isEmpty()) {
-                    Logger.Warn("Сначала выберите JAR файл!");
-                } else {
-                    Logger.Info("Запуск перекомпиляции для: " + jarPath);
-                }
-            });
-
-            runButton.addActionListener(e -> {
-                Logger.Info("Запуск MCP!");
-            });
-
-            actionPanel.add(decompileButton);
-            actionPanel.add(recompileButton);
-            actionPanel.add(runButton);
-
-            mainPanel.add(actionPanel);
-
-            return mainPanel;
+            return panel;
         }catch(Exception e){
             throw new MCPException("Произошла ошибка при создании содержимого окна!", e);
+        }
+    }
+
+    private static void Start(){
+        try{
+            List<JarEntryInfo> Files = Unpack.Start();
+        }catch(Exception e){
+            Logger.Fatal("Не получилось начать!", e);
         }
     }
 }
