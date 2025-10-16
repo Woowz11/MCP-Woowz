@@ -15,6 +15,4 @@ public class Info {
     public static final List<FileInfo> Manifest  = new ArrayList<>();
 
     public static final List<ParsedClassInfo> ParsedClasses = new ArrayList<>();
-
-    //public static final List<ConstructedClass> ConstructedClasses = new ArrayList<>();
 }

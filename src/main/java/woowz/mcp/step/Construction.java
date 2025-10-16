@@ -16,6 +16,9 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * Получение зависимостей и т.д у классов и методов
+ */
 public class Construction {
     public static void Start(){
         try{

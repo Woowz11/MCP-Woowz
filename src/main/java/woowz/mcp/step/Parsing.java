@@ -13,6 +13,9 @@ import woowz.mcp.object.ParsedMethodInfo;
 
 import java.lang.reflect.Field;
 
+/**
+ * Чтение классов и их парсинг
+ */
 public class Parsing {
     public static void Start(){
         try{

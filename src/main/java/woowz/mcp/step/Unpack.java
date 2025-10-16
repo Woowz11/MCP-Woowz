@@ -11,13 +11,16 @@ import java.util.List;
 import java.util.jar.JarEntry;
 import java.util.jar.JarFile;
 
+/**
+ * Чтение файлов из jar файла
+ */
 public class Unpack {
     public static List<JarEntryInfo> Start(){
         if (Info.Jar == null || !Info.Jar.exists()) {
             throw new MCPException("JAR файл не выбран или не существует!");
         }
 
-        Logger.Info("Начинаем распаковку JAR файла: " + Info.Jar.getAbsolutePath());
+        Logger.Info("Начало распаковки!\nФайл: " + Info.Jar.getAbsolutePath());
 
         List<JarEntryInfo> Result = new ArrayList<>();
 
@@ -38,7 +41,7 @@ public class Unpack {
             throw new MCPException("Ошибка при чтении JAR файла!", e);
         }
 
-        Logger.Info("Распаковка завершена.");
+        Logger.Info("Конец распаковки!");
 
         return Result;
     }

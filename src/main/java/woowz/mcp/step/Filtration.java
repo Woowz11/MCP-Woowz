@@ -8,6 +8,9 @@ import woowz.mcp.object.JarEntryInfo;
 
 import java.util.List;
 
+/**
+ * Разделение файлов по типам
+ */
 public class Filtration {
     public static void Start(List<JarEntryInfo> Files){
         try{
