@@ -1,5 +1,6 @@
 plugins {
     id "java"
+    id "application"
 }
 
 group   = "woowz.mcp"
@@ -12,4 +13,18 @@ repositories {
 
 dependencies {
     implementation "woowz.lib:WoowzLib:+"
+}
+
+application {
+    mainClass = "woowz.Run_MCP"
+}
+
+tasks.register("Test", JavaExec) {
+    group = "WMCP"
+    description = "Простая тестовая задача"
+
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass.set("woowz.Run_MCP")
+
+    args = ["-Act", "test"]
 }
