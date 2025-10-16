@@ -1,19 +1,15 @@
 plugins {
-    id 'java'
+    id "java"
 }
 
-group = 'org.example'
-version = '1.0-SNAPSHOT'
+group   = "woowz.mcp"
+version = "0"
 
 repositories {
+    mavenLocal()
     mavenCentral()
 }
 
 dependencies {
-    testImplementation platform('org.junit:junit-bom:5.10.0')
-    testImplementation 'org.junit.jupiter:junit-jupiter'
-}
-
-test {
-    useJUnitPlatform()
+    implementation "woowz.lib:WoowzLib:+"
 }
