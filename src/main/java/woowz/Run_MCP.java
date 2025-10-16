@@ -1,17 +1,20 @@
 package woowz;
 
+import org.slf4j.LoggerFactory;
 import woowz.exception.MCPException;
 import woowz.lib.Logger;
 import woowz.lib.WL;
 import woowz.lib.object.ui.swing.WindowSwing;
 import woowz.mcp.Info;
-import woowz.mcp.step.*;
+import woowz.mcp.step.Stupid;
 
 import javax.swing.*;
 import java.awt.*;
 import java.io.File;
 
 public class Run_MCP {
+    private static final org.slf4j.Logger log = LoggerFactory.getLogger(Run_MCP.class);
+
     public static void main(String[] Arg){
         try{
             WL.Install.Start.Logger();
@@ -71,13 +74,7 @@ public class Run_MCP {
 
     private static void Start(){
         try{
-            Filtration.Start(Unpack.Start());
-
-            Parsing.Start();
-
-            Construction.Start();
-
-            Transformation.Start();
+            Logger.Info(Stupid.Start(Info.Jar));
         }catch(Exception e){
             Logger.Fatal("Не получилось начать!", e);
         }
