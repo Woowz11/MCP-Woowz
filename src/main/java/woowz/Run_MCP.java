@@ -6,6 +6,7 @@ import woowz.lib.WL;
 import woowz.lib.object.ui.swing.WindowSwing;
 import woowz.mcp.Info;
 import woowz.mcp.step.Filtration;
+import woowz.mcp.step.Parsing;
 import woowz.mcp.step.Unpack;
 
 import javax.swing.*;
@@ -74,9 +75,9 @@ public class Run_MCP {
         try{
             Filtration.Start(Unpack.Start());
 
-            Logger.Info(Info.Classes);
-            Logger.Info(Info.Manifest);
-            Logger.Info(Info.Resources);
+            Parsing.Start();
+
+            Logger.Info(Info.ParsedClasses);
         }catch(Exception e){
             Logger.Fatal("Не получилось начать!", e);
         }
